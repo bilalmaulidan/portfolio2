@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creative Portfolio — Academic Showcase</title>
+
+  <!-- Google Fonts: Space Grotesk + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="responsive.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVIGATION
+  ============================================================ -->
+  <nav class="nav" id="nav">
+    <div class="nav__inner">
+      <span class="nav__logo">PORTFOLIO<span class="accent">.</span></span>
+      <ul class="nav__links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#closing">Contact</a></li>
+      </ul>
+      <button class="nav__menu-btn" id="menuBtn" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <!-- Mobile menu -->
+    <div class="nav__mobile" id="mobileMenu">
+      <ul>
+        <li><a href="#about" class="mobile-link">About</a></li>
+        <li><a href="#projects" class="mobile-link">Projects</a></li>
+        <li><a href="#closing" class="mobile-link">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       HERO SECTION
+       Giant editorial typography with CTA
+  ============================================================ -->
+  <section class="hero" id="hero">
+    <div class="hero__eyebrow reveal">
+      <span class="tag">University Assignment Showcase</span>
+      <span class="tag">2024 — 2025</span>
+    </div>
+
+    <div class="hero__headline">
+      <h1 class="hero__title reveal reveal--delay-1">
+        Creative<br />
+        <span class="hero__title--outline">Works</span><span class="accent">.</span>
+      </h1>
+      <div class="hero__side reveal reveal--delay-2">
+        <p class="hero__subtitle">
+          A curated collection of academic design projects — infographics, posters, videos, audio, and interactive experiences.
+        </p>
+        <a href="#projects" class="cta-btn">
+          Explore Projects
+          <span class="cta-btn__arrow">↓</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero__footer reveal reveal--delay-3">
+      <div class="hero__scroll-indicator">
+        <span class="scroll-line"></span>
+        <span>scroll</span>
+      </div>
+      <div class="hero__count">
+        <span class="count-num">05</span>
+        <span class="count-label">Projects</span>
+      </div>
+    </div>
+
+    <!-- Decorative elements -->
+    <div class="hero__deco hero__deco--circle"></div>
+    <div class="hero__deco hero__deco--rect"></div>
+  </section>
+
+  <!-- ============================================================
+       ABOUT SECTION
+       Editorial two-column layout
+  ============================================================ -->
+  <section class="about" id="about">
+    <div class="about__inner">
+      <div class="about__label reveal">
+        <span class="section-label">001 — About This Website</span>
+      </div>
+
+      <div class="about__grid">
+        <div class="about__left reveal reveal--delay-1">
+          <h2 class="about__title">
+            Where ideas become <em>experiences</em>
+          </h2>
+        </div>
+        <div class="about__right reveal reveal--delay-2">
+          <p class="about__body">
+            This portfolio documents a semester of creative exploration across multiple disciplines — from visual communication to interactive storytelling. Each project challenged a different medium, a different message, and a different audience.
+          </p>
+          <p class="about__body">
+            What you'll find here is not just finished work, but a record of thinking — the visual, the auditory, the tactile, and the digital — all unified by a commitment to clarity and intention.
+          </p>
+          <div class="about__tags">
+            <span class="pill">Visual Design</span>
+            <span class="pill">Motion</span>
+            <span class="pill">Audio</span>
+            <span class="pill">Interactive</span>
+            <span class="pill">Editorial</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats row -->
+      <div class="about__stats reveal reveal--delay-3">
+        <div class="stat">
+          <span class="stat__num">05</span>
+          <span class="stat__label">Projects</span>
+        </div>
+        <div class="stat">
+          <span class="stat__num">01</span>
+          <span class="stat__label">Semester</span>
+        </div>
+        <div class="stat">
+          <span class="stat__num">∞</span>
+          <span class="stat__label">Ideas</span>
+        </div>
+        <div class="stat">
+          <span class="stat__num">★</span>
+          <span class="stat__label">Passion</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PROJECTS SECTION
+       Five varied layouts — no two alike
+  ============================================================ -->
+  <section class="projects" id="projects">
+    <div class="projects__header reveal">
+      <span class="section-label">002 — Projects</span>
+      <h2 class="projects__title">The Work<span class="accent">.</span></h2>
+    </div>
+
+    <!-- ---- PROJECT 01: INFOGRAPHIC ---- -->
+    <!-- Layout: Oversized number + image left / text right -->
+    <article class="project project--01 reveal" id="proj-01">
+      <div class="project__number">01</div>
+      <div class="project__split">
+        <div class="project__visual">
+          <div class="project__img-frame">
+            <div class="project__img-placeholder infographic-preview">
+              <!-- Decorative infographic preview -->
+              <div class="infographic-mock">
+                <div class="im-bar" style="--h:80%"></div>
+                <div class="im-bar" style="--h:55%"></div>
+                <div class="im-bar" style="--h:95%"></div>
+                <div class="im-bar" style="--h:40%"></div>
+                <div class="im-bar" style="--h:70%"></div>
+                <div class="im-pie"></div>
+              </div>
+              <span class="placeholder-label">Infographic Preview</span>
+            </div>
+          </div>
+          <div class="project__img-caption">Data Visualization — 2024</div>
+        </div>
+
+        <div class="project__info">
+          <span class="project__category">Infographic</span>
+          <h3 class="project__name">The Data<br />Story</h3>
+          <p class="project__desc">
+            A complex dataset transformed into a visually compelling narrative. This infographic distills research findings into a single-page visual essay — guiding the viewer from macro trends to micro details through careful hierarchy and color.
+          </p>
+          <ul class="project__meta">
+            <li><strong>Tools</strong> — Adobe Illustrator, Canva</li>
+            <li><strong>Focus</strong> — Data visualization, Typography</li>
+            <li><strong>Format</strong> — A3 Print & Digital</li>
+          </ul>
+          <a href="#" class="project__link">View Full Infographic →</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- ---- PROJECT 02: POSTER ---- -->
+    <!-- Layout: Full-width editorial spread -->
+    <article class="project project--02 reveal" id="proj-02">
+      <div class="project__number">02</div>
+      <div class="project__full-spread">
+        <div class="project__spread-text">
+          <span class="project__category">Poster Design</span>
+          <h3 class="project__name project__name--xl">Visual<br /><span class="outline-text">Statement</span></h3>
+        </div>
+        <div class="project__spread-body">
+          <p class="project__desc">
+            A typographic poster exploring tension between form and message. Designed for a fictional cultural event, the piece prioritizes visual impact while preserving legibility — using grid-breaking elements and deliberate negative space as expressive tools.
+          </p>
+          <ul class="project__meta">
+            <li><strong>Tools</strong> — Adobe Photoshop, InDesign</li>
+            <li><strong>Style</strong> — Swiss International, Neo-Brutalist</li>
+            <li><strong>Size</strong> — 70×100cm</li>
+          </ul>
+          <a href="#" class="project__link">View Full Poster →</a>
+        </div>
+        <div class="project__poster-frames">
+          <div class="poster-frame poster-frame--tall">
+            <div class="poster-inner">
+              <div class="poster-type">TYPE</div>
+              <div class="poster-bar"></div>
+              <div class="poster-sub">VISUAL STATEMENT 2024</div>
+            </div>
+          </div>
+          <div class="poster-frame poster-frame--short">
+            <div class="poster-inner poster-inner--alt">
+              <div class="poster-circle"></div>
+              <div class="poster-lines">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ---- PROJECT 03: EXPLAINER VIDEO ---- -->
+    <!-- Layout: Stacked — large header, then centered embed -->
+    <article class="project project--03 reveal" id="proj-03">
+      <div class="project__number">03</div>
+      <div class="project__video-layout">
+        <div class="project__video-header">
+          <span class="project__category">Explainer Video</span>
+          <h3 class="project__name">Motion<br />Explains</h3>
+          <p class="project__desc project__desc--wide">
+            An animated explainer video breaking down a complex concept for a general audience. Combining narration, motion graphics, and a carefully designed visual language to make the abstract feel tangible and engaging.
+          </p>
+        </div>
+
+        <!-- YouTube Embed -->
+        <div class="video-embed-wrap">
+          <div class="video-embed-frame">
+            <iframe
+              src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+              title="Explainer Video Project"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
+          </div>
+          <div class="video-meta-row">
+            <div class="video-meta-item"><strong>Duration</strong> — 2:30 min</div>
+            <div class="video-meta-item"><strong>Tools</strong> — After Effects, Premiere Pro</div>
+            <div class="video-meta-item"><strong>Style</strong> — 2D Motion Graphics</div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ---- PROJECT 04: PODCAST ---- -->
+    <!-- Layout: Asymmetric — text left, audio player right -->
+    <article class="project project--04 reveal" id="proj-04">
+      <div class="project__number">04</div>
+      <div class="project__audio-layout">
+        <div class="project__audio-text">
+          <span class="project__category">Podcast</span>
+          <h3 class="project__name">Voices<br /><span class="accent">On Air</span></h3>
+          <p class="project__desc">
+            A produced podcast episode exploring the intersection of technology and creativity. From concept to post-production — this project covers scriptwriting, recording, sound design, and audio editing to create a compelling listening experience.
+          </p>
+          <ul class="project__meta">
+            <li><strong>Duration</strong> — 18:42 min</li>
+            <li><strong>Tools</strong> — Audacity, GarageBand</li>
+            <li><strong>Role</strong> — Host, Editor, Producer</li>
+          </ul>
+        </div>
+
+        <!-- Custom Audio Player -->
+        <div class="project__audio-player">
+          <div class="audio-card">
+            <div class="audio-card__cover">
+              <div class="audio-cover-art">
+                <div class="audio-wave">
+                  <span></span><span></span><span></span>
+                  <span></span><span></span><span></span>
+                  <span></span><span></span>
+                </div>
+              </div>
+            </div>
+            <div class="audio-card__info">
+              <div class="audio-card__title">Voices On Air</div>
+              <div class="audio-card__sub">Episode 01 — Technology & Creativity</div>
+            </div>
+
+            <!-- HTML5 Audio Player (replace src with actual file) -->
+            <audio id="podcastAudio" preload="metadata">
+              <source src="podcast.mp3" type="audio/mpeg" />
+              Your browser does not support the audio element.
+            </audio>
+
+            <div class="audio-controls">
+              <button class="audio-btn audio-btn--rewind" id="rewindBtn" aria-label="Rewind 15s">
+                ↺ 15s
+              </button>
+              <button class="audio-btn audio-btn--play" id="playBtn" aria-label="Play/Pause">
+                ▶
+              </button>
+              <button class="audio-btn audio-btn--forward" id="forwardBtn" aria-label="Forward 15s">
+                15s ↻
+              </button>
+            </div>
+
+            <div class="audio-progress">
+              <div class="audio-progress__bar">
+                <div class="audio-progress__fill" id="progressFill"></div>
+              </div>
+              <div class="audio-progress__times">
+                <span id="currentTime">0:00</span>
+                <span id="duration">18:42</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ---- PROJECT 05: GENIALLY MINIGAME ---- -->
+    <!-- Layout: Stacked immersive — full-width embed -->
+    <article class="project project--05 reveal" id="proj-05">
+      <div class="project__number">05</div>
+      <div class="project__game-layout">
+        <div class="project__game-header">
+          <span class="project__category">Interactive Experience</span>
+          <h3 class="project__name project__name--game">
+            Play<span class="accent">.</span><br />
+            <span class="outline-text">Learn.</span><br />
+            Explore<span class="accent">.</span>
+          </h3>
+          <p class="project__desc project__desc--wide">
+            An interactive minigame built in Genially — combining game mechanics with educational content. Players navigate challenges to discover key concepts, making learning a genuinely engaging experience.
+          </p>
+        </div>
+
+        <!-- Genially Embed -->
+        <div class="genially-embed-wrap">
+          <div class="genially-frame-label">
+            <span>Interactive Experience — Click to Play</span>
+          </div>
+          <div class="genially-embed-frame">
+            <!-- Replace the src with your Genially embed URL -->
+            <iframe
+              src="https://view.genially.com/example"
+              title="Interactive Minigame — Genially"
+              frameborder="0"
+              allowfullscreen
+              scrolling="yes"
+              loading="lazy"
+              allow="fullscreen"
+            ></iframe>
+            <!-- Fallback overlay for placeholder -->
+            <div class="genially-overlay" id="geniallyOverlay">
+              <div class="genially-overlay__inner">
+                <div class="game-icon">⬡</div>
+                <p class="genially-overlay__text">Interactive Minigame</p>
+                <p class="genially-overlay__sub">Replace the iframe src with your Genially embed URL to activate.</p>
+                <button class="cta-btn cta-btn--sm" onclick="document.getElementById('geniallyOverlay').style.display='none'">
+                  Preview Anyway →
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="genially-meta-row">
+            <div class="genially-meta-item"><strong>Platform</strong> — Genially</div>
+            <div class="genially-meta-item"><strong>Type</strong> — Educational Minigame</div>
+            <div class="genially-meta-item"><strong>Interactions</strong> — 12+ scenes</div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- ============================================================
+       CLOSING SECTION
+       Bold editorial CTA + contact
+  ============================================================ -->
+  <section class="closing" id="closing">
+    <div class="closing__inner">
+      <div class="closing__label reveal">
+        <span class="section-label">003 — Let's Connect</span>
+      </div>
+
+      <h2 class="closing__headline reveal reveal--delay-1">
+        Got a<br />
+        project in<br />
+        mind<span class="accent">?</span>
+      </h2>
+
+      <div class="closing__body reveal reveal--delay-2">
+        <p>Open for collaborations, feedback, and conversations about design, media, and creative work.</p>
+        <div class="closing__links">
+          <a href="mailto:hello@portfolio.com" class="closing__contact-link">
+            hello@portfolio.com
+            <span class="animated-underline"></span>
+          </a>
+          <a href="https://www.instagram.com" target="_blank" rel="noopener" class="closing__contact-link">
+            @instagram
+            <span class="animated-underline"></span>
+          </a>
+        </div>
+      </div>
+
+      <div class="closing__deco reveal reveal--delay-3">
+        <div class="closing__big-text" aria-hidden="true">CREATIVE</div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="footer__inner">
+        <span class="footer__copy">© 2025 — Academic Portfolio</span>
+        <span class="footer__made">Made with intention ✦</span>
+        <a href="#hero" class="footer__top">Back to top ↑</a>
+      </div>
+    </footer>
+  </section>
+
+  <!-- Main JavaScript -->
+  <script src="main.js"></script>
+</body>
+</html>

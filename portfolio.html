@@ -1,0 +1,1989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creative Portfolio — Academic Showcase</title>
+
+  <!-- Google Fonts: Space Grotesk + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheets -->
+  <style>
+/* ============================================================
+   PORTFOLIO — Main Stylesheet
+   Design: Playful Editorial × Soft Neo-Brutalism
+   Palette: Warm off-white / Deep ink / Electric blue accent
+============================================================ */
+
+/* ---- CSS Custom Properties ---- */
+:root {
+  --bg: #F6F3EE;
+  --ink: #1E1E1E;
+  --accent: #2457FF;
+  --accent-hover: #1a43db;
+  --white: #ffffff;
+  --border: #1E1E1E;
+  --border-width: 2px;
+  --muted: #666;
+  --font-head: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  --radius: 0px;    /* Neo-brutalist — sharp edges */
+  --section-pad: clamp(80px, 12vw, 160px);
+}
+
+/* ---- Reset & Base ---- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+/* ---- Typography Helpers ---- */
+.accent { color: var(--accent); }
+.outline-text {
+  -webkit-text-stroke: 2px var(--ink);
+  color: transparent;
+}
+.section-label {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border: 1px solid currentColor;
+  padding: 4px 10px;
+}
+.pill {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  border: var(--border-width) solid var(--ink);
+  padding: 4px 12px;
+  transition: background var(--transition), color var(--transition);
+}
+.pill:hover { background: var(--ink); color: var(--bg); }
+
+/* ---- Scroll Reveal ---- */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s cubic-bezier(0.4,0,0.2,1),
+              transform 0.7s cubic-bezier(0.4,0,0.2,1);
+}
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+.reveal--delay-1 { transition-delay: 0.12s; }
+.reveal--delay-2 { transition-delay: 0.24s; }
+.reveal--delay-3 { transition-delay: 0.36s; }
+
+
+/* ============================================================
+   NAVIGATION
+============================================================ */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background: var(--bg);
+  border-bottom: var(--border-width) solid transparent;
+  transition: border-color var(--transition), backdrop-filter var(--transition);
+}
+.nav.scrolled {
+  border-bottom-color: var(--border);
+  backdrop-filter: blur(8px);
+  background: rgba(246,243,238,0.92);
+}
+.nav__inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 60px);
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav__logo {
+  font-family: var(--font-head);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.nav__links {
+  display: flex;
+  gap: 36px;
+}
+.nav__links a {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  position: relative;
+}
+.nav__links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 1.5px;
+  background: var(--accent);
+  transition: width var(--transition);
+}
+.nav__links a:hover::after { width: 100%; }
+.nav__menu-btn {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 4px;
+}
+.nav__menu-btn span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--ink);
+  transition: transform var(--transition), opacity var(--transition);
+}
+.nav__mobile {
+  display: none;
+  position: absolute;
+  top: 64px;
+  left: 0;
+  width: 100%;
+  background: var(--bg);
+  border-bottom: var(--border-width) solid var(--border);
+  padding: 24px clamp(20px,5vw,60px);
+}
+.nav__mobile.open { display: block; }
+.nav__mobile li { padding: 12px 0; border-bottom: 1px solid rgba(30,30,30,0.1); }
+.nav__mobile a { font-size: 20px; font-family: var(--font-head); font-weight: 600; }
+
+
+/* ============================================================
+   HERO SECTION
+============================================================ */
+.hero {
+  min-height: 100vh;
+  padding: 140px clamp(20px,5vw,80px) 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  border-bottom: var(--border-width) solid var(--border);
+  max-width: 100%;
+}
+.hero__eyebrow {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+.hero__headline {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: flex-end;
+  gap: clamp(24px,5vw,80px);
+}
+.hero__title {
+  font-family: var(--font-head);
+  font-size: clamp(72px, 14vw, 220px);
+  font-weight: 700;
+  line-height: 0.88;
+  letter-spacing: -0.03em;
+}
+.hero__title--outline {
+  -webkit-text-stroke: 3px var(--ink);
+  color: transparent;
+}
+.hero__side {
+  max-width: 340px;
+  padding-bottom: 16px;
+}
+.hero__subtitle {
+  font-size: clamp(15px, 1.6vw, 18px);
+  color: var(--muted);
+  line-height: 1.65;
+  margin-bottom: 32px;
+  font-weight: 400;
+}
+
+/* CTA Button */
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--accent);
+  color: var(--white);
+  font-family: var(--font-head);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  border: var(--border-width) solid var(--accent);
+  transition: background var(--transition), color var(--transition), transform var(--transition);
+}
+.cta-btn:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  transform: translate(-2px, -2px);
+}
+.cta-btn--sm { padding: 10px 20px; font-size: 12px; }
+.cta-btn__arrow { font-size: 18px; }
+
+/* Hero Footer */
+.hero__footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: 60px;
+}
+.hero__scroll-indicator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.scroll-line {
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: var(--muted);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0%,100% { transform: scaleX(1); opacity: 0.4; }
+  50% { transform: scaleX(1.5); opacity: 1; }
+}
+.hero__count { text-align: right; }
+.count-num {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+}
+.count-label {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Hero Decorative Elements */
+.hero__deco {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+}
+.hero__deco--circle {
+  width: clamp(120px, 18vw, 280px);
+  height: clamp(120px, 18vw, 280px);
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  top: 15%;
+  right: 8%;
+  animation: rotateSlow 20s linear infinite;
+  opacity: 0.15;
+}
+.hero__deco--rect {
+  width: 80px;
+  height: 80px;
+  background: var(--accent);
+  bottom: 20%;
+  right: 20%;
+  opacity: 0.08;
+  transform: rotate(30deg);
+  animation: driftRect 8s ease-in-out infinite alternate;
+}
+@keyframes rotateSlow { to { transform: rotate(360deg); } }
+@keyframes driftRect {
+  from { transform: rotate(30deg) scale(1); }
+  to { transform: rotate(60deg) scale(1.3); }
+}
+
+
+/* ============================================================
+   ABOUT SECTION
+============================================================ */
+.about {
+  padding: var(--section-pad) clamp(20px,5vw,80px);
+  border-bottom: var(--border-width) solid var(--border);
+}
+.about__inner { max-width: 1400px; margin: 0 auto; }
+.about__label { margin-bottom: 60px; }
+.about__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(40px,6vw,120px);
+  align-items: start;
+  margin-bottom: 80px;
+}
+.about__title {
+  font-family: var(--font-head);
+  font-size: clamp(32px, 4.5vw, 68px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.about__title em { font-style: italic; color: var(--accent); }
+.about__body {
+  font-size: clamp(15px,1.4vw,17px);
+  color: #444;
+  line-height: 1.75;
+  margin-bottom: 20px;
+}
+.about__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+.about__stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: var(--border-width) solid var(--border);
+  border-left: var(--border-width) solid var(--border);
+}
+.stat {
+  padding: clamp(24px,3vw,48px);
+  border-right: var(--border-width) solid var(--border);
+  border-bottom: var(--border-width) solid var(--border);
+  transition: background var(--transition);
+}
+.stat:hover { background: var(--ink); }
+.stat:hover .stat__num, .stat:hover .stat__label { color: var(--bg); }
+.stat__num {
+  display: block;
+  font-family: var(--font-head);
+  font-size: clamp(36px,4vw,64px);
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 8px;
+  transition: color var(--transition);
+}
+.stat__label {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color var(--transition);
+}
+
+
+/* ============================================================
+   PROJECTS SECTION
+============================================================ */
+.projects {
+  padding-top: var(--section-pad);
+  border-bottom: var(--border-width) solid var(--border);
+}
+.projects__header {
+  padding: 0 clamp(20px,5vw,80px) clamp(40px,6vw,80px);
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: var(--border-width) solid var(--border);
+}
+.projects__title {
+  font-family: var(--font-head);
+  font-size: clamp(48px, 8vw, 120px);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+}
+
+/* ---- Shared Project Styles ---- */
+.project {
+  border-bottom: var(--border-width) solid var(--border);
+  padding: clamp(60px,8vw,120px) clamp(20px,5vw,80px);
+  position: relative;
+  max-width: 100%;
+  overflow: hidden;
+}
+.project__number {
+  font-family: var(--font-head);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 40px;
+}
+.project__category {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+.project__name {
+  font-family: var(--font-head);
+  font-size: clamp(36px, 5.5vw, 88px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  margin-bottom: 28px;
+}
+.project__name--xl {
+  font-size: clamp(48px, 8vw, 130px);
+}
+.project__name--game {
+  font-size: clamp(52px, 9vw, 140px);
+  line-height: 0.9;
+}
+.project__desc {
+  font-size: clamp(14px,1.3vw,16px);
+  color: #555;
+  line-height: 1.75;
+  max-width: 480px;
+  margin-bottom: 28px;
+}
+.project__desc--wide { max-width: 680px; }
+.project__meta {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 2.2;
+}
+.project__meta li strong { color: var(--ink); }
+.project__link {
+  display: inline-block;
+  margin-top: 28px;
+  font-family: var(--font-head);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 2px;
+  transition: color var(--transition), border-color var(--transition), transform var(--transition);
+}
+.project__link:hover {
+  color: var(--accent);
+  transform: translateX(4px);
+}
+
+
+/* ============================================================
+   PROJECT 01 — INFOGRAPHIC
+   Layout: Image left / text right split
+============================================================ */
+.project--01 .project__split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(40px,6vw,100px);
+  align-items: center;
+}
+.project__img-frame {
+  border: var(--border-width) solid var(--border);
+  overflow: hidden;
+  aspect-ratio: 3/4;
+  position: relative;
+}
+.project__img-placeholder {
+  width: 100%;
+  height: 100%;
+  background: #ede9e2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.placeholder-label {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 20px;
+}
+.project__img-caption {
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  margin-top: 12px;
+}
+
+/* Decorative infographic mock */
+.infographic-mock {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  height: 120px;
+  width: 100%;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+.im-bar {
+  flex: 1;
+  height: var(--h);
+  background: var(--accent);
+  opacity: 0.7;
+  transition: opacity var(--transition);
+}
+.im-bar:nth-child(even) { background: var(--ink); opacity: 0.15; }
+.im-pie {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: conic-gradient(var(--accent) 0% 60%, var(--ink) 60% 80%, #ccc 80% 100%);
+  margin-left: 16px;
+  flex-shrink: 0;
+}
+
+
+/* ============================================================
+   PROJECT 02 — POSTER
+   Layout: Full-width editorial spread
+============================================================ */
+.project--02 .project__full-spread {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: clamp(40px,5vw,80px);
+  align-items: start;
+}
+.project__spread-text { grid-column: 1; }
+.project__spread-body { grid-column: 2; padding-top: 120px; }
+.project__poster-frames {
+  grid-column: 3;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.poster-frame {
+  border: var(--border-width) solid var(--border);
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: transform var(--transition);
+}
+.poster-frame:hover { transform: translate(-3px, -3px); }
+.poster-frame--tall {
+  width: clamp(100px,12vw,180px);
+  height: clamp(160px,20vw,280px);
+}
+.poster-frame--short {
+  width: clamp(80px,9vw,130px);
+  height: clamp(100px,12vw,180px);
+  margin-top: 48px;
+}
+.poster-inner {
+  width: 100%;
+  height: 100%;
+  background: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px;
+}
+.poster-inner--alt { background: var(--accent); }
+.poster-type {
+  font-family: var(--font-head);
+  font-size: clamp(18px,2.5vw,36px);
+  font-weight: 700;
+  color: var(--bg);
+  letter-spacing: -0.02em;
+}
+.poster-bar {
+  width: 80%;
+  height: 3px;
+  background: var(--accent);
+}
+.poster-sub {
+  font-size: 8px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(246,243,238,0.5);
+  text-align: center;
+}
+.poster-circle {
+  width: 50px;
+  height: 50px;
+  border: 3px solid var(--bg);
+  border-radius: 50%;
+}
+.poster-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 60%;
+}
+.poster-lines span { display: block; height: 2px; background: var(--bg); }
+.poster-lines span:nth-child(2) { width: 70%; }
+.poster-lines span:nth-child(3) { width: 50%; }
+
+
+/* ============================================================
+   PROJECT 03 — EXPLAINER VIDEO
+   Layout: Stacked — header + centered embed
+============================================================ */
+.project--03 .project__video-layout { }
+.project__video-header {
+  margin-bottom: clamp(40px,5vw,60px);
+}
+.video-embed-wrap { }
+.video-embed-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  border: var(--border-width) solid var(--border);
+  overflow: hidden;
+  background: var(--ink);
+}
+.video-embed-frame iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+.video-meta-row {
+  display: flex;
+  gap: 0;
+  border: var(--border-width) solid var(--border);
+  border-top: none;
+}
+.video-meta-item {
+  flex: 1;
+  padding: 16px 24px;
+  font-size: 13px;
+  color: var(--muted);
+  border-right: var(--border-width) solid var(--border);
+}
+.video-meta-item:last-child { border-right: none; }
+.video-meta-item strong { color: var(--ink); display: block; margin-bottom: 2px; }
+
+
+/* ============================================================
+   PROJECT 04 — PODCAST
+   Layout: Asymmetric — text left, audio right
+============================================================ */
+.project--04 .project__audio-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(40px,6vw,100px);
+  align-items: center;
+}
+
+/* Audio Card */
+.audio-card {
+  border: var(--border-width) solid var(--border);
+  background: var(--ink);
+  color: var(--bg);
+  padding: clamp(24px,3vw,40px);
+  position: relative;
+}
+.audio-card__cover {
+  width: 100%;
+  aspect-ratio: 1;
+  background: #111;
+  border: 2px solid rgba(255,255,255,0.1);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.audio-cover-art {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0d0d0d 0%, #1a1a2e 100%);
+}
+.audio-wave {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 60px;
+}
+.audio-wave span {
+  display: block;
+  width: 6px;
+  background: var(--accent);
+  border-radius: 3px;
+  animation: waveAnim 1.2s ease-in-out infinite alternate;
+}
+.audio-wave span:nth-child(1) { height: 20px; animation-delay: 0.0s; }
+.audio-wave span:nth-child(2) { height: 40px; animation-delay: 0.1s; }
+.audio-wave span:nth-child(3) { height: 55px; animation-delay: 0.2s; }
+.audio-wave span:nth-child(4) { height: 35px; animation-delay: 0.3s; }
+.audio-wave span:nth-child(5) { height: 60px; animation-delay: 0.4s; }
+.audio-wave span:nth-child(6) { height: 45px; animation-delay: 0.5s; }
+.audio-wave span:nth-child(7) { height: 30px; animation-delay: 0.6s; }
+.audio-wave span:nth-child(8) { height: 20px; animation-delay: 0.7s; }
+@keyframes waveAnim {
+  from { transform: scaleY(0.3); opacity: 0.5; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+.audio-card__title {
+  font-family: var(--font-head);
+  font-size: clamp(18px,2vw,24px);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.audio-card__sub {
+  font-size: 12px;
+  color: rgba(246,243,238,0.5);
+  letter-spacing: 0.05em;
+  margin-bottom: 24px;
+}
+
+/* Audio Controls */
+.audio-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.audio-btn {
+  color: var(--bg);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 10px 16px;
+  border: 1px solid rgba(255,255,255,0.2);
+  transition: background var(--transition), border-color var(--transition), transform var(--transition);
+}
+.audio-btn:hover { background: rgba(255,255,255,0.1); transform: scale(1.05); }
+.audio-btn--play {
+  font-size: 18px;
+  width: 56px;
+  height: 56px;
+  border: 2px solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  border-radius: 50%;
+  padding: 0;
+  transition: background var(--transition), transform var(--transition);
+}
+.audio-btn--play:hover { background: var(--accent-hover); transform: scale(1.1); }
+.audio-btn--play.playing::before { content: '⏸'; }
+.audio-btn--play:not(.playing)::before { content: '▶'; }
+.audio-progress { }
+.audio-progress__bar {
+  width: 100%;
+  height: 3px;
+  background: rgba(255,255,255,0.15);
+  cursor: pointer;
+  position: relative;
+}
+.audio-progress__fill {
+  height: 100%;
+  background: var(--accent);
+  width: 0%;
+  transition: width 0.1s linear;
+}
+.audio-progress__times {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: rgba(246,243,238,0.4);
+  margin-top: 8px;
+  letter-spacing: 0.05em;
+}
+
+
+/* ============================================================
+   PROJECT 05 — GENIALLY MINIGAME
+   Layout: Full-width immersive
+============================================================ */
+.project--05 .project__game-layout { }
+.project__game-header {
+  margin-bottom: clamp(40px,5vw,60px);
+}
+.genially-embed-wrap { }
+.genially-frame-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0;
+  padding: 12px 20px;
+  border: var(--border-width) solid var(--border);
+  border-bottom: none;
+  background: rgba(30,30,30,0.03);
+}
+.genially-embed-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  border: var(--border-width) solid var(--border);
+  overflow: hidden;
+  background: var(--ink);
+  min-height: 400px;
+}
+.genially-embed-frame iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+.genially-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.genially-overlay__inner {
+  text-align: center;
+  color: var(--bg);
+  padding: 40px;
+}
+.game-icon {
+  font-size: 64px;
+  margin-bottom: 16px;
+  animation: rotateSlow 6s linear infinite;
+  display: block;
+  color: var(--accent);
+}
+.genially-overlay__text {
+  font-family: var(--font-head);
+  font-size: clamp(24px,4vw,48px);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.genially-overlay__sub {
+  font-size: 14px;
+  color: rgba(246,243,238,0.5);
+  max-width: 400px;
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+.genially-meta-row {
+  display: flex;
+  gap: 0;
+  border: var(--border-width) solid var(--border);
+  border-top: none;
+}
+.genially-meta-item {
+  flex: 1;
+  padding: 16px 24px;
+  font-size: 13px;
+  color: var(--muted);
+  border-right: var(--border-width) solid var(--border);
+}
+.genially-meta-item:last-child { border-right: none; }
+.genially-meta-item strong { color: var(--ink); display: block; margin-bottom: 2px; }
+
+
+/* ============================================================
+   CLOSING SECTION
+============================================================ */
+.closing {
+  padding: var(--section-pad) clamp(20px,5vw,80px) 0;
+  position: relative;
+  overflow: hidden;
+}
+.closing__inner { max-width: 1400px; margin: 0 auto; position: relative; }
+.closing__label { margin-bottom: 48px; }
+.closing__headline {
+  font-family: var(--font-head);
+  font-size: clamp(52px, 10vw, 160px);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  margin-bottom: 60px;
+}
+.closing__body { max-width: 480px; }
+.closing__body p {
+  font-size: clamp(15px,1.4vw,18px);
+  color: #555;
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+.closing__links { display: flex; flex-direction: column; gap: 16px; }
+.closing__contact-link {
+  display: inline-block;
+  font-family: var(--font-head);
+  font-size: clamp(20px,2.5vw,32px);
+  font-weight: 600;
+  position: relative;
+  width: fit-content;
+}
+.closing__contact-link .animated-underline {
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: width 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+.closing__contact-link:hover .animated-underline { width: 100%; }
+.closing__contact-link:hover { color: var(--accent); }
+
+.closing__deco {
+  position: absolute;
+  bottom: 0;
+  right: -2vw;
+  pointer-events: none;
+  overflow: hidden;
+}
+.closing__big-text {
+  font-family: var(--font-head);
+  font-size: clamp(80px,14vw,220px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  -webkit-text-stroke: 2px rgba(30,30,30,0.06);
+  color: transparent;
+  white-space: nowrap;
+  line-height: 1;
+  user-select: none;
+}
+
+/* Footer */
+.footer {
+  margin-top: 80px;
+  border-top: var(--border-width) solid var(--border);
+  padding: 24px 0;
+}
+.footer__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.footer__copy, .footer__made {
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+.footer__top {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 1px;
+  color: var(--accent);
+  transition: color var(--transition);
+}
+.footer__top:hover { color: var(--ink); border-bottom-color: var(--ink); }
+
+
+/* === RESPONSIVE === */
+/* ============================================================
+   PORTFOLIO — Responsive Stylesheet
+   Mobile-first breakpoints
+   Breakpoints: 480px / 768px / 1024px / 1280px
+============================================================ */
+
+/* ============================================================
+   LARGE SCREENS — Cap max widths, generous padding
+============================================================ */
+@media (min-width: 1400px) {
+  .hero { padding-left: max(80px, calc((100vw - 1400px) / 2 + 80px)); padding-right: max(80px, calc((100vw - 1400px) / 2 + 80px)); }
+  .about, .projects__header, .project, .closing { padding-left: max(80px, calc((100vw - 1400px) / 2 + 80px)); padding-right: max(80px, calc((100vw - 1400px) / 2 + 80px)); }
+}
+
+
+/* ============================================================
+   TABLET — 1024px and below
+============================================================ */
+@media (max-width: 1024px) {
+
+  /* Nav */
+  .nav__links { display: none; }
+  .nav__menu-btn { display: flex; }
+
+  /* Hero */
+  .hero__headline {
+    grid-template-columns: 1fr;
+  }
+  .hero__side {
+    max-width: 100%;
+  }
+
+  /* About */
+  .about__grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .about__stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Project 01 */
+  .project--01 .project__split {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .project__img-frame { aspect-ratio: 16/9; }
+
+  /* Project 02 */
+  .project--02 .project__full-spread {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .project__spread-body { padding-top: 0; }
+  .project__poster-frames {
+    flex-direction: row;
+    justify-content: flex-start;
+  }
+
+  /* Project 04 */
+  .project--04 .project__audio-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .audio-card__cover { aspect-ratio: 16/9; }
+
+  /* Video / Genially meta rows */
+  .video-meta-row, .genially-meta-row {
+    flex-direction: column;
+  }
+  .video-meta-item, .genially-meta-item {
+    border-right: none;
+    border-bottom: var(--border-width) solid var(--border);
+  }
+  .video-meta-item:last-child, .genially-meta-item:last-child {
+    border-bottom: none;
+  }
+}
+
+
+/* ============================================================
+   MOBILE LANDSCAPE + SMALL TABLET — 768px and below
+============================================================ */
+@media (max-width: 768px) {
+
+  /* Hero */
+  .hero {
+    padding-top: 120px;
+    padding-bottom: 60px;
+    min-height: 100svh;
+  }
+  .hero__title { line-height: 0.92; }
+  .hero__title--outline { -webkit-text-stroke: 2px var(--ink); }
+  .hero__footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    margin-top: 40px;
+  }
+  .hero__count { text-align: left; }
+
+  /* Projects header */
+  .projects__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  /* Project 02 poster frames */
+  .project__poster-frames { display: none; }
+
+  /* About stats */
+  .about__stats { grid-template-columns: 1fr 1fr; }
+
+  /* Closing */
+  .closing__headline { margin-bottom: 40px; }
+  .closing__big-text { font-size: 60px; }
+
+  /* Footer */
+  .footer__inner { flex-direction: column; align-items: flex-start; gap: 8px; }
+}
+
+
+/* ============================================================
+   MOBILE PORTRAIT — 480px and below
+============================================================ */
+@media (max-width: 480px) {
+
+  :root {
+    --section-pad: 60px;
+  }
+
+  /* Nav */
+  .nav__inner { height: 56px; }
+  .nav__mobile { top: 56px; }
+
+  /* Hero */
+  .hero {
+    padding-top: 100px;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .hero__eyebrow { gap: 8px; }
+  .hero__title--outline { -webkit-text-stroke: 1.5px var(--ink); }
+  .hero__side { max-width: 100%; }
+  .hero__subtitle { font-size: 15px; }
+  .cta-btn { width: 100%; justify-content: center; }
+
+  /* About */
+  .about { padding: 60px 20px; }
+  .about__grid { gap: 32px; }
+  .about__stats { grid-template-columns: 1fr 1fr; }
+  .about__tags { gap: 6px; }
+
+  /* Projects */
+  .projects__header { padding: 0 20px 40px; }
+  .project { padding: 60px 20px; }
+
+  /* Project 01 */
+  .project--01 .project__split { gap: 32px; }
+
+  /* Project 02 */
+  .project--02 .project__full-spread {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  /* Project 04 audio */
+  .audio-controls { gap: 12px; }
+  .audio-btn { padding: 8px 12px; font-size: 11px; }
+  .audio-btn--play { width: 48px; height: 48px; font-size: 16px; }
+
+  /* Genially */
+  .genially-embed-frame { min-height: 280px; }
+
+  /* Closing */
+  .closing { padding: 60px 20px 0; }
+  .closing__contact-link { font-size: 22px; }
+  .closing__big-text { font-size: 48px; }
+  .closing__body p { font-size: 15px; }
+
+  /* Footer */
+  .footer { padding: 20px 0; }
+}
+
+
+/* ============================================================
+   ACCESSIBILITY & REDUCED MOTION
+============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .hero__deco--circle,
+  .hero__deco--rect,
+  .scroll-line,
+  .audio-wave span,
+  .game-icon {
+    animation: none;
+  }
+  * { transition-duration: 0.01ms !important; }
+}
+
+
+/* ============================================================
+   PRINT STYLES
+============================================================ */
+@media print {
+  .nav,
+  .hero__deco,
+  .video-embed-wrap,
+  .genially-embed-wrap,
+  .audio-card { display: none; }
+  .reveal { opacity: 1; transform: none; }
+  body { background: white; color: black; }
+  :root { --bg: white; --ink: black; }
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVIGATION
+  ============================================================ -->
+  <nav class="nav" id="nav">
+    <div class="nav__inner">
+      <span class="nav__logo">PORTFOLIO<span class="accent">.</span></span>
+      <ul class="nav__links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#closing">Contact</a></li>
+      </ul>
+      <button class="nav__menu-btn" id="menuBtn" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <!-- Mobile menu -->
+    <div class="nav__mobile" id="mobileMenu">
+      <ul>
+        <li><a href="#about" class="mobile-link">About</a></li>
+        <li><a href="#projects" class="mobile-link">Projects</a></li>
+        <li><a href="#closing" class="mobile-link">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       HERO SECTION
+       Giant editorial typography with CTA
+  ============================================================ -->
+  <section class="hero" id="hero">
+    <div class="hero__eyebrow reveal">
+      <span class="tag">University Assignment Showcase</span>
+      <span class="tag">2024 — 2025</span>
+    </div>
+
+    <div class="hero__headline">
+      <h1 class="hero__title reveal reveal--delay-1">
+        Creative<br />
+        <span class="hero__title--outline">Works</span><span class="accent">.</span>
+      </h1>
+      <div class="hero__side reveal reveal--delay-2">
+        <p class="hero__subtitle">
+          A curated collection of academic design projects — infographics, posters, videos, audio, and interactive experiences.
+        </p>
+        <a href="#projects" class="cta-btn">
+          Explore Projects
+          <span class="cta-btn__arrow">↓</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero__footer reveal reveal--delay-3">
+      <div class="hero__scroll-indicator">
+        <span class="scroll-line"></span>
+        <span>scroll</span>
+      </div>
+      <div class="hero__count">
+        <span class="count-num">05</span>
+        <span class="count-label">Projects</span>
+      </div>
+    </div>
+
+    <!-- Decorative elements -->
+    <div class="hero__deco hero__deco--circle"></div>
+    <div class="hero__deco hero__deco--rect"></div>
+  </section>
+
+  <!-- ============================================================
+       ABOUT SECTION
+       Editorial two-column layout
+  ============================================================ -->
+  <section class="about" id="about">
+    <div class="about__inner">
+      <div class="about__label reveal">
+        <span class="section-label">001 — About This Website</span>
+      </div>
+
+      <div class="about__grid">
+        <div class="about__left reveal reveal--delay-1">
+          <h2 class="about__title">
+            Where ideas become <em>experiences</em>
+          </h2>
+        </div>
+        <div class="about__right reveal reveal--delay-2">
+          <p class="about__body">
+            This portfolio documents a semester of creative exploration across multiple disciplines — from visual communication to interactive storytelling. Each project challenged a different medium, a different message, and a different audience.
+          </p>
+          <p class="about__body">
+            What you'll find here is not just finished work, but a record of thinking — the visual, the auditory, the tactile, and the digital — all unified by a commitment to clarity and intention.
+          </p>
+          <div class="about__tags">
+            <span class="pill">Visual Design</span>
+            <span class="pill">Motion</span>
+            <span class="pill">Audio</span>
+            <span class="pill">Interactive</span>
+            <span class="pill">Editorial</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats row -->
+      <div class="about__stats reveal reveal--delay-3">
+        <div class="stat">
+          <span class="stat__num">05</span>
+          <span class="stat__label">Projects</span>
+        </div>
+        <div class="stat">
+          <span class="stat__num">01</span>
+          <span class="stat__label">Semester</span>
+        </div>
+        <div class="stat">
+          <span class="stat__num">∞</span>
+          <span class="stat__label">Ideas</span>
+        </div>
+        <div class="stat">
+          <span class="stat__num">★</span>
+          <span class="stat__label">Passion</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PROJECTS SECTION
+       Five varied layouts — no two alike
+  ============================================================ -->
+  <section class="projects" id="projects">
+    <div class="projects__header reveal">
+      <span class="section-label">002 — Projects</span>
+      <h2 class="projects__title">The Work<span class="accent">.</span></h2>
+    </div>
+
+    <!-- ---- PROJECT 01: INFOGRAPHIC ---- -->
+    <!-- Layout: Oversized number + image left / text right -->
+    <article class="project project--01 reveal" id="proj-01">
+      <div class="project__number">01</div>
+      <div class="project__split">
+        <div class="project__visual">
+          <div class="project__img-frame">
+            <div class="project__img-placeholder infographic-preview">
+              <!-- Decorative infographic preview -->
+              <div class="infographic-mock">
+                <div class="im-bar" style="--h:80%"></div>
+                <div class="im-bar" style="--h:55%"></div>
+                <div class="im-bar" style="--h:95%"></div>
+                <div class="im-bar" style="--h:40%"></div>
+                <div class="im-bar" style="--h:70%"></div>
+                <div class="im-pie"></div>
+              </div>
+              <span class="placeholder-label">Infographic Preview</span>
+            </div>
+          </div>
+          <div class="project__img-caption">Data Visualization — 2024</div>
+        </div>
+
+        <div class="project__info">
+          <span class="project__category">Infographic</span>
+          <h3 class="project__name">The Data<br />Story</h3>
+          <p class="project__desc">
+            A complex dataset transformed into a visually compelling narrative. This infographic distills research findings into a single-page visual essay — guiding the viewer from macro trends to micro details through careful hierarchy and color.
+          </p>
+          <ul class="project__meta">
+            <li><strong>Tools</strong> — Adobe Illustrator, Canva</li>
+            <li><strong>Focus</strong> — Data visualization, Typography</li>
+            <li><strong>Format</strong> — A3 Print & Digital</li>
+          </ul>
+          <a href="#" class="project__link">View Full Infographic →</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- ---- PROJECT 02: POSTER ---- -->
+    <!-- Layout: Full-width editorial spread -->
+    <article class="project project--02 reveal" id="proj-02">
+      <div class="project__number">02</div>
+      <div class="project__full-spread">
+        <div class="project__spread-text">
+          <span class="project__category">Poster Design</span>
+          <h3 class="project__name project__name--xl">Visual<br /><span class="outline-text">Statement</span></h3>
+        </div>
+        <div class="project__spread-body">
+          <p class="project__desc">
+            A typographic poster exploring tension between form and message. Designed for a fictional cultural event, the piece prioritizes visual impact while preserving legibility — using grid-breaking elements and deliberate negative space as expressive tools.
+          </p>
+          <ul class="project__meta">
+            <li><strong>Tools</strong> — Adobe Photoshop, InDesign</li>
+            <li><strong>Style</strong> — Swiss International, Neo-Brutalist</li>
+            <li><strong>Size</strong> — 70×100cm</li>
+          </ul>
+          <a href="#" class="project__link">View Full Poster →</a>
+        </div>
+        <div class="project__poster-frames">
+          <div class="poster-frame poster-frame--tall">
+            <div class="poster-inner">
+              <div class="poster-type">TYPE</div>
+              <div class="poster-bar"></div>
+              <div class="poster-sub">VISUAL STATEMENT 2024</div>
+            </div>
+          </div>
+          <div class="poster-frame poster-frame--short">
+            <div class="poster-inner poster-inner--alt">
+              <div class="poster-circle"></div>
+              <div class="poster-lines">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ---- PROJECT 03: EXPLAINER VIDEO ---- -->
+    <!-- Layout: Stacked — large header, then centered embed -->
+    <article class="project project--03 reveal" id="proj-03">
+      <div class="project__number">03</div>
+      <div class="project__video-layout">
+        <div class="project__video-header">
+          <span class="project__category">Explainer Video</span>
+          <h3 class="project__name">Motion<br />Explains</h3>
+          <p class="project__desc project__desc--wide">
+            An animated explainer video breaking down a complex concept for a general audience. Combining narration, motion graphics, and a carefully designed visual language to make the abstract feel tangible and engaging.
+          </p>
+        </div>
+
+        <!-- YouTube Embed -->
+        <div class="video-embed-wrap">
+          <div class="video-embed-frame">
+            <iframe
+              src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+              title="Explainer Video Project"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
+          </div>
+          <div class="video-meta-row">
+            <div class="video-meta-item"><strong>Duration</strong> — 2:30 min</div>
+            <div class="video-meta-item"><strong>Tools</strong> — After Effects, Premiere Pro</div>
+            <div class="video-meta-item"><strong>Style</strong> — 2D Motion Graphics</div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ---- PROJECT 04: PODCAST ---- -->
+    <!-- Layout: Asymmetric — text left, audio player right -->
+    <article class="project project--04 reveal" id="proj-04">
+      <div class="project__number">04</div>
+      <div class="project__audio-layout">
+        <div class="project__audio-text">
+          <span class="project__category">Podcast</span>
+          <h3 class="project__name">Voices<br /><span class="accent">On Air</span></h3>
+          <p class="project__desc">
+            A produced podcast episode exploring the intersection of technology and creativity. From concept to post-production — this project covers scriptwriting, recording, sound design, and audio editing to create a compelling listening experience.
+          </p>
+          <ul class="project__meta">
+            <li><strong>Duration</strong> — 18:42 min</li>
+            <li><strong>Tools</strong> — Audacity, GarageBand</li>
+            <li><strong>Role</strong> — Host, Editor, Producer</li>
+          </ul>
+        </div>
+
+        <!-- Custom Audio Player -->
+        <div class="project__audio-player">
+          <div class="audio-card">
+            <div class="audio-card__cover">
+              <div class="audio-cover-art">
+                <div class="audio-wave">
+                  <span></span><span></span><span></span>
+                  <span></span><span></span><span></span>
+                  <span></span><span></span>
+                </div>
+              </div>
+            </div>
+            <div class="audio-card__info">
+              <div class="audio-card__title">Voices On Air</div>
+              <div class="audio-card__sub">Episode 01 — Technology & Creativity</div>
+            </div>
+
+            <!-- HTML5 Audio Player (replace src with actual file) -->
+            <audio id="podcastAudio" preload="metadata">
+              <source src="podcast.mp3" type="audio/mpeg" />
+              Your browser does not support the audio element.
+            </audio>
+
+            <div class="audio-controls">
+              <button class="audio-btn audio-btn--rewind" id="rewindBtn" aria-label="Rewind 15s">
+                ↺ 15s
+              </button>
+              <button class="audio-btn audio-btn--play" id="playBtn" aria-label="Play/Pause">
+                ▶
+              </button>
+              <button class="audio-btn audio-btn--forward" id="forwardBtn" aria-label="Forward 15s">
+                15s ↻
+              </button>
+            </div>
+
+            <div class="audio-progress">
+              <div class="audio-progress__bar">
+                <div class="audio-progress__fill" id="progressFill"></div>
+              </div>
+              <div class="audio-progress__times">
+                <span id="currentTime">0:00</span>
+                <span id="duration">18:42</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ---- PROJECT 05: GENIALLY MINIGAME ---- -->
+    <!-- Layout: Stacked immersive — full-width embed -->
+    <article class="project project--05 reveal" id="proj-05">
+      <div class="project__number">05</div>
+      <div class="project__game-layout">
+        <div class="project__game-header">
+          <span class="project__category">Interactive Experience</span>
+          <h3 class="project__name project__name--game">
+            Play<span class="accent">.</span><br />
+            <span class="outline-text">Learn.</span><br />
+            Explore<span class="accent">.</span>
+          </h3>
+          <p class="project__desc project__desc--wide">
+            An interactive minigame built in Genially — combining game mechanics with educational content. Players navigate challenges to discover key concepts, making learning a genuinely engaging experience.
+          </p>
+        </div>
+
+        <!-- Genially Embed -->
+        <div class="genially-embed-wrap">
+          <div class="genially-frame-label">
+            <span>Interactive Experience — Click to Play</span>
+          </div>
+          <div class="genially-embed-frame">
+            <!-- Replace the src with your Genially embed URL -->
+            <iframe
+              src="https://view.genially.com/example"
+              title="Interactive Minigame — Genially"
+              frameborder="0"
+              allowfullscreen
+              scrolling="yes"
+              loading="lazy"
+              allow="fullscreen"
+            ></iframe>
+            <!-- Fallback overlay for placeholder -->
+            <div class="genially-overlay" id="geniallyOverlay">
+              <div class="genially-overlay__inner">
+                <div class="game-icon">⬡</div>
+                <p class="genially-overlay__text">Interactive Minigame</p>
+                <p class="genially-overlay__sub">Replace the iframe src with your Genially embed URL to activate.</p>
+                <button class="cta-btn cta-btn--sm" onclick="document.getElementById('geniallyOverlay').style.display='none'">
+                  Preview Anyway →
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="genially-meta-row">
+            <div class="genially-meta-item"><strong>Platform</strong> — Genially</div>
+            <div class="genially-meta-item"><strong>Type</strong> — Educational Minigame</div>
+            <div class="genially-meta-item"><strong>Interactions</strong> — 12+ scenes</div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- ============================================================
+       CLOSING SECTION
+       Bold editorial CTA + contact
+  ============================================================ -->
+  <section class="closing" id="closing">
+    <div class="closing__inner">
+      <div class="closing__label reveal">
+        <span class="section-label">003 — Let's Connect</span>
+      </div>
+
+      <h2 class="closing__headline reveal reveal--delay-1">
+        Got a<br />
+        project in<br />
+        mind<span class="accent">?</span>
+      </h2>
+
+      <div class="closing__body reveal reveal--delay-2">
+        <p>Open for collaborations, feedback, and conversations about design, media, and creative work.</p>
+        <div class="closing__links">
+          <a href="mailto:hello@portfolio.com" class="closing__contact-link">
+            hello@portfolio.com
+            <span class="animated-underline"></span>
+          </a>
+          <a href="https://www.instagram.com" target="_blank" rel="noopener" class="closing__contact-link">
+            @instagram
+            <span class="animated-underline"></span>
+          </a>
+        </div>
+      </div>
+
+      <div class="closing__deco reveal reveal--delay-3">
+        <div class="closing__big-text" aria-hidden="true">CREATIVE</div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="footer__inner">
+        <span class="footer__copy">© 2025 — Academic Portfolio</span>
+        <span class="footer__made">Made with intention ✦</span>
+        <a href="#hero" class="footer__top">Back to top ↑</a>
+      </div>
+    </footer>
+  </section>
+
+  <!-- Main JavaScript -->
+  <script>
+/**
+ * PORTFOLIO — main.js
+ * Handles: Scroll reveal, Nav behavior, Audio player, Mobile menu
+ */
+
+// ============================================================
+// UTILITY HELPERS
+// ============================================================
+
+/**
+ * Select a single DOM element
+ * @param {string} selector
+ * @param {Element} [parent=document]
+ */
+const $ = (selector, parent = document) => parent.querySelector(selector);
+
+/**
+ * Select all matching DOM elements as an array
+ * @param {string} selector
+ */
+const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)];
+
+/**
+ * Format seconds into mm:ss string
+ * @param {number} secs
+ */
+function formatTime(secs) {
+  if (isNaN(secs)) return '0:00';
+  const m = Math.floor(secs / 60);
+  const s = Math.floor(secs % 60).toString().padStart(2, '0');
+  return `${m}:${s}`;
+}
+
+
+// ============================================================
+// INTERSECTION OBSERVER — SCROLL REVEAL
+// Animates elements with .reveal class when they enter the viewport
+// ============================================================
+
+function initScrollReveal() {
+  const revealEls = $$('.reveal');
+  if (!revealEls.length) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          // Unobserve after reveal so the animation only fires once
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      threshold: 0.12,          // Trigger when 12% of element is visible
+      rootMargin: '0px 0px -40px 0px'  // Slight bottom offset for natural feel
+    }
+  );
+
+  revealEls.forEach((el) => observer.observe(el));
+}
+
+
+// ============================================================
+// NAVIGATION — Sticky scroll + mobile toggle
+// ============================================================
+
+function initNav() {
+  const nav        = $('#nav');
+  const menuBtn    = $('#menuBtn');
+  const mobileMenu = $('#mobileMenu');
+  const mobileLinks = $$('.mobile-link');
+
+  if (!nav) return;
+
+  // --- Sticky border on scroll ---
+  const handleScroll = () => {
+    if (window.scrollY > 20) {
+      nav.classList.add('scrolled');
+    } else {
+      nav.classList.remove('scrolled');
+    }
+  };
+  window.addEventListener('scroll', handleScroll, { passive: true });
+  handleScroll(); // Run once on load
+
+  // --- Mobile menu toggle ---
+  if (menuBtn && mobileMenu) {
+    menuBtn.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', isOpen);
+
+      // Animate hamburger → X
+      const spans = $$('span', menuBtn);
+      if (isOpen) {
+        spans[0].style.transform = 'translateY(7px) rotate(45deg)';
+        spans[1].style.opacity   = '0';
+        spans[2].style.transform = 'translateY(-7px) rotate(-45deg)';
+      } else {
+        spans.forEach(s => {
+          s.style.transform = '';
+          s.style.opacity   = '';
+        });
+      }
+    });
+
+    // Close menu when a link is clicked
+    mobileLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        $$('span', menuBtn).forEach(s => {
+          s.style.transform = '';
+          s.style.opacity   = '';
+        });
+      });
+    });
+  }
+}
+
+
+// ============================================================
+// AUDIO PLAYER — Custom controls for the podcast embed
+// Wraps the native <audio> element with a styled UI
+// ============================================================
+
+function initAudioPlayer() {
+  const audio       = $('#podcastAudio');
+  const playBtn     = $('#playBtn');
+  const rewindBtn   = $('#rewindBtn');
+  const forwardBtn  = $('#forwardBtn');
+  const progressBar = $('.audio-progress__bar');
+  const fill        = $('#progressFill');
+  const currentEl   = $('#currentTime');
+  const durationEl  = $('#duration');
+
+  if (!audio || !playBtn) return;
+
+  // --- Play / Pause ---
+  playBtn.addEventListener('click', () => {
+    if (audio.paused) {
+      audio.play().catch(() => {
+        // Autoplay blocked — user must interact; silently fail
+        console.info('Podcast audio: autoplay blocked. Waiting for user gesture.');
+      });
+    } else {
+      audio.pause();
+    }
+  });
+
+  audio.addEventListener('play',  () => playBtn.classList.add('playing'));
+  audio.addEventListener('pause', () => playBtn.classList.remove('playing'));
+  audio.addEventListener('ended', () => playBtn.classList.remove('playing'));
+
+  // --- Skip controls ---
+  rewindBtn.addEventListener('click',  () => { audio.currentTime = Math.max(0, audio.currentTime - 15); });
+  forwardBtn.addEventListener('click', () => { audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 15); });
+
+  // --- Progress updates ---
+  audio.addEventListener('timeupdate', () => {
+    if (!audio.duration) return;
+    const pct = (audio.currentTime / audio.duration) * 100;
+    fill.style.width  = `${pct}%`;
+    currentEl.textContent = formatTime(audio.currentTime);
+  });
+
+  audio.addEventListener('loadedmetadata', () => {
+    durationEl.textContent = formatTime(audio.duration);
+  });
+
+  // --- Click on progress bar to seek ---
+  if (progressBar) {
+    progressBar.addEventListener('click', (e) => {
+      if (!audio.duration) return;
+      const rect = progressBar.getBoundingClientRect();
+      const ratio = (e.clientX - rect.left) / rect.width;
+      audio.currentTime = ratio * audio.duration;
+    });
+  }
+}
+
+
+// ============================================================
+// SMOOTH SCROLL — Anchors with offset for fixed nav
+// ============================================================
+
+function initSmoothScroll() {
+  const NAV_HEIGHT = 64;
+
+  $$('a[href^="#"]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const targetId = link.getAttribute('href');
+      if (targetId === '#') return;
+
+      const target = $(targetId);
+      if (!target) return;
+
+      e.preventDefault();
+      const top = target.getBoundingClientRect().top + window.scrollY - NAV_HEIGHT;
+      window.scrollTo({ top, behavior: 'smooth' });
+    });
+  });
+}
+
+
+// ============================================================
+// PROJECT CARD HOVER — Subtle lift on project articles
+// ============================================================
+
+function initProjectHover() {
+  $$('.project').forEach((proj) => {
+    proj.addEventListener('mousemove', (e) => {
+      const rect = proj.getBoundingClientRect();
+      // Compute normalized offset from center (-1 to 1)
+      const x = ((e.clientX - rect.left) / rect.width  - 0.5) * 4;
+      const y = ((e.clientY - rect.top)  / rect.height - 0.5) * 4;
+      proj.style.transform = `perspective(1000px) rotateX(${-y * 0.3}deg) rotateY(${x * 0.3}deg)`;
+    });
+
+    proj.addEventListener('mouseleave', () => {
+      proj.style.transform = '';
+    });
+  });
+}
+
+
+// ============================================================
+// ACTIVE NAV LINK — Highlight link based on scroll position
+// ============================================================
+
+function initActiveNav() {
+  const sections  = $$('section[id]');
+  const navLinks  = $$('.nav__links a');
+  const NAV_HEIGHT = 80;
+
+  if (!sections.length || !navLinks.length) return;
+
+  const onScroll = () => {
+    let current = '';
+
+    sections.forEach((section) => {
+      const sTop = section.offsetTop - NAV_HEIGHT - 60;
+      if (window.scrollY >= sTop) current = section.id;
+    });
+
+    navLinks.forEach((link) => {
+      link.style.color = link.getAttribute('href') === `#${current}`
+        ? 'var(--accent)'
+        : '';
+    });
+  };
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+}
+
+
+// ============================================================
+// CURSOR FOLLOWER — Subtle large dot that follows mouse
+// (Disabled on touch devices)
+// ============================================================
+
+function initCursor() {
+  if (window.matchMedia('(hover: none)').matches) return; // Skip on touch
+
+  const cursor = document.createElement('div');
+  cursor.style.cssText = `
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background: var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.15s ease, opacity 0.3s;
+    opacity: 0;
+  `;
+  document.body.appendChild(cursor);
+
+  document.addEventListener('mousemove', (e) => {
+    cursor.style.opacity = '1';
+    cursor.style.left = `${e.clientX}px`;
+    cursor.style.top  = `${e.clientY}px`;
+  });
+
+  document.addEventListener('mouseleave', () => {
+    cursor.style.opacity = '0';
+  });
+
+  // Scale up on interactive elements
+  $$('a, button, .cta-btn, .pill, .stat, .poster-frame').forEach((el) => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'translate(-50%, -50%) scale(4)';
+      cursor.style.opacity = '0.25';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+      cursor.style.opacity = '1';
+    });
+  });
+}
+
+
+// ============================================================
+// PAGE LOAD ANIMATION — Hero entrance
+// ============================================================
+
+function initHeroEntrance() {
+  const hero = $('.hero');
+  if (!hero) return;
+
+  // Make visible after a tiny delay so CSS has time to paint
+  setTimeout(() => {
+    $$('.hero .reveal').forEach((el, i) => {
+      setTimeout(() => {
+        el.classList.add('is-visible');
+      }, i * 120);
+    });
+  }, 100);
+}
+
+
+// ============================================================
+// MAIN INIT — Run everything on DOMContentLoaded
+// ============================================================
+
+document.addEventListener('DOMContentLoaded', () => {
+  initScrollReveal();
+  initNav();
+  initAudioPlayer();
+  initSmoothScroll();
+  initProjectHover();
+  initActiveNav();
+  initCursor();
+  initHeroEntrance();
+
+  // Log build info to console for debugging
+  console.log('%c✦ Portfolio loaded', 'color:#2457FF;font-family:monospace;font-size:14px;font-weight:bold;');
+});
+
+  </script>
+</body>
+</html>
